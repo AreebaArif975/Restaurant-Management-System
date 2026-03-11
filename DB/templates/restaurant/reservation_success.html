@@ -1,0 +1,12 @@
+{% extends "restaurant/base.html" %}
+{% block title %}Reservation Confirmed{% endblock %}
+{% block page_header %}
+<h1 class="mb-0">Reservation Submitted</h1>
+<p class="text-muted">We will send a confirmation once the team reviews availability.</p>
+{% endblock %}
+{% block content %}
+<div class="alert alert-success">
+    Your reservation request was received. Please arrive on time; reservations auto-cancel if guests are 20 minutes late.
+</div>
+<a class="btn btn-primary" href="{% url 'restaurant:dashboard' %}">Back to dashboard</a>
+{% endblock %}

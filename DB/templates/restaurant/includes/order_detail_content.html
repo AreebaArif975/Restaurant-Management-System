@@ -1,0 +1,44 @@
+<div class="row g-4">
+    <div class="col-xl-4">
+        <div class="card card-shadow h-100">
+            <div class="card-body">
+                <h5 class="mb-3">Details</h5>
+                <ul class="list-unstyled mb-0">
+                    <li><strong>Customer:</strong> {{ order.customer|default:'Walk-in guest' }}</li>
+                    <li><strong>Table:</strong> {{ order.table|default:'N/A' }}</li>
+                    <li><strong>Payment:</strong> {{ order.get_payment_method_display|default:'Pending' }}</li>
+                    <li><strong>Total:</strong> {{ order.total_amount }}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-8">
+        <div class="card card-shadow">
+            <div class="card-body">
+                <h5 class="mb-3">Items</h5>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th class="text-center">Qty</th>
+                                <th class="text-end">Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in order.items.all %}
+                                <tr>
+                                    <td>{{ item.item.name }}</td>
+                                    <td class="text-center">{{ item.quantity }}</td>
+                                    <td class="text-end">{{ item.subtotal }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr><td colspan="3" class="text-center text-muted py-4">No items recorded.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

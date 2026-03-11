@@ -1,0 +1,75 @@
+{% extends "restaurant/base.html" %}
+{% block title %}Walk-in Seating{% endblock %}
+{% block page_header %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+        <h1 class="mb-0">Walk-in Flow</h1>
+        <p class="text-muted mb-0">Capture party size, assign a table, or add guests to the waiting list.</p>
+    </div>
+</div>
+{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card card-shadow">
+            <div class="card-body">
+                {% if error %}
+                    <div class="alert alert-danger">{{ error }}</div>
+                {% endif %}
+                <form method="post" class="needs-validation" novalidate>
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Party Size</label>
+                        <input type="number" name="party_size" class="form-control" min="1" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Customer (optional)</label>
+                        <select name="customer_id" class="form-select">
+                            <option value="">Walk-in (no customer account)</option>
+                            {% for customer in customers %}
+                                <option value="{{ customer.id }}">{{ customer.username }} ({{ customer.email }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    {% if available_tables %}
+                        <div class="mb-3">
+                            <label class="form-label">Select Table (optional - auto-assigns if not selected)</label>
+                            <select name="table_id" class="form-select">
+                                <option value="">Auto-assign</option>
+                                {% for table in available_tables %}
+                                    <option value="{{ table.id }}">{{ table.name }} (Capacity: {{ table.capacity }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    {% endif %}
+                    <button type="submit" class="btn btn-primary w-100">Process walk-in</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card card-shadow">
+            <div class="card-body">
+                <h5 class="mb-3">Available Tables</h5>
+                {% if available_tables %}
+                    <div class="list-group">
+                        {% for table in available_tables %}
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>{{ table.name }}</strong>
+                                        <small class="d-block text-muted">Capacity: {{ table.capacity }}</small>
+                                    </div>
+                                    <span class="badge bg-success">Available</span>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-0">No tables available. Customers will be added to waiting list.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

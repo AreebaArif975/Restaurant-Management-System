@@ -1,0 +1,41 @@
+{% extends "restaurant/base.html" %}
+{% block title %}Edit {{ item.name }}{% endblock %}
+{% block page_header %}
+<h1 class="mb-0">Edit {{ item.name }}</h1>
+<p class="text-muted">Update inventory details.</p>
+{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card card-shadow">
+            <div class="card-body">
+                <form method="post" class="needs-validation" novalidate>
+                    {% csrf_token %}
+                    {% if form.errors %}
+                        <div class="alert alert-danger">
+                            {{ form.errors }}
+                        </div>
+                    {% endif %}
+                    <div class="mb-3">
+                        <label class="form-label">Name</label>
+                        {{ form.name }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Quantity</label>
+                        {{ form.quantity }}
+                        <div class="form-text">Current: {{ item.quantity }}</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Reorder Level</label>
+                        {{ form.reorder_level }}
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary" type="submit">Save Changes</button>
+                        <a class="btn btn-outline-secondary" href="{% url 'restaurant:dashboard' %}">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

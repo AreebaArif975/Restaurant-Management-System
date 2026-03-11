@@ -1,0 +1,420 @@
+:root {
+    --sidebar-width: 250px;
+    --primary-color: #d4af37;
+    --primary-dark: #b8941f;
+    --bg-beige: #f5f1e8;
+    --bg-white: #ffffff;
+    --text-dark: #2c2c2c;
+    --text-muted: #6c757d;
+    --border-color: #e0ddd4;
+    --success-color: #8b9a46;
+    --warning-color: #d4a574;
+    --danger-color: #c97d60;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", sans-serif;
+    background-color: var(--bg-beige);
+    color: var(--text-dark);
+}
+
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--bg-white) !important;
+    border-right: 1px solid var(--border-color);
+}
+
+.sidebar .btn {
+    border-color: var(--border-color);
+    color: var(--text-dark);
+}
+
+.sidebar .btn:hover {
+    background-color: var(--bg-beige);
+    border-color: var(--primary-color);
+    color: var(--primary-dark);
+}
+
+.page-wrapper {
+    min-height: calc(100vh - 80px);
+}
+
+.table thead th {
+    background-color: var(--bg-beige);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.card-shadow {
+    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-white);
+}
+
+.card {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-color);
+}
+
+.status-pill {
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    background-color: var(--bg-beige) !important;
+    color: var(--primary-dark) !important;
+    border: 1px solid var(--border-color);
+}
+
+.timeline {
+    border-left: 3px solid var(--border-color);
+    padding-left: 1rem;
+}
+
+.timeline-item {
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -1.4rem;
+    top: 0.25rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: var(--primary-color);
+}
+
+.badge-soft {
+    color: var(--primary-dark);
+    background: rgba(212, 175, 55, 0.15);
+}
+
+.table-scroll {
+    max-height: 420px;
+    overflow: auto;
+}
+
+.modal-header {
+    background: var(--bg-beige);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.form-section {
+    border-left: 4px solid var(--primary-color);
+    padding-left: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.chart-placeholder {
+    height: 260px;
+    border: 2px dashed var(--border-color);
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.table-responsive::-webkit-scrollbar {
+    height: 6px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.4);
+    border-radius: 999px;
+}
+
+.progress-circle {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: conic-gradient(var(--primary-color) 0% 60%, var(--border-color) 60% 100%);
+}
+
+.progress-circle span {
+    position: absolute;
+    inset: 10px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+@media (max-width: 991px) {
+    .sidebar {
+        display: none;
+    }
+}
+
+form input:not([type=radio]):not([type=checkbox]),
+form select,
+form textarea {
+    width: 100%;
+    border: 1px solid var(--border-color);
+    border-radius: .375rem;
+    padding: .5rem .75rem;
+    background-color: var(--bg-white);
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25);
+}
+
+.btn-primary {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: var(--text-dark) !important;
+    font-weight: 500;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark) !important;
+    border-color: var(--primary-dark) !important;
+    color: var(--text-dark) !important;
+}
+
+.btn-outline-primary {
+    border-color: var(--primary-color) !important;
+    color: var(--primary-dark) !important;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: var(--text-dark) !important;
+}
+
+.bg-primary {
+    background-color: var(--primary-color) !important;
+}
+
+.text-primary {
+    color: var(--primary-dark) !important;
+}
+
+.badge.bg-primary-subtle {
+    background-color: rgba(212, 175, 55, 0.15) !important;
+    color: var(--primary-dark) !important;
+}
+
+/* Remove all blue colors */
+a {
+    color: var(--primary-dark) !important;
+}
+
+a:hover {
+    color: var(--primary-color) !important;
+}
+
+.alert-info {
+    background-color: rgba(212, 175, 55, 0.1) !important;
+    border-color: var(--primary-color) !important;
+    color: var(--text-dark) !important;
+}
+
+.alert-success {
+    background-color: rgba(139, 154, 70, 0.1) !important;
+    border-color: var(--success-color) !important;
+    color: var(--text-dark) !important;
+}
+
+.alert-warning {
+    background-color: rgba(212, 165, 116, 0.1) !important;
+    border-color: var(--warning-color) !important;
+    color: var(--text-dark) !important;
+}
+
+.alert-danger {
+    background-color: rgba(201, 125, 96, 0.1) !important;
+    border-color: var(--danger-color) !important;
+    color: var(--text-dark) !important;
+}
+
+.badge.bg-success {
+    background-color: var(--success-color) !important;
+}
+
+.badge.bg-warning {
+    background-color: var(--warning-color) !important;
+}
+
+.badge.bg-danger {
+    background-color: var(--danger-color) !important;
+}
+
+.bg-success-subtle {
+    background-color: rgba(139, 154, 70, 0.15) !important;
+}
+
+.bg-warning-subtle {
+    background-color: rgba(212, 165, 116, 0.15) !important;
+}
+
+.bg-danger-subtle {
+    background-color: rgba(201, 125, 96, 0.15) !important;
+}
+
+.text-success {
+    color: var(--success-color) !important;
+}
+
+.text-warning {
+    color: var(--warning-color) !important;
+}
+
+.text-danger {
+    color: var(--danger-color) !important;
+}
+
+/* Override Bootstrap blue */
+.btn-link {
+    color: var(--primary-dark) !important;
+}
+
+.btn-link:hover {
+    color: var(--primary-color) !important;
+}
+
+.list-group-item.active {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: var(--text-dark) !important;
+}
+
+/* Remove all blue from form controls */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus,
+.form-check-input:checked {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25) !important;
+}
+
+.form-check-input:checked {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+
+/* Remove blue from pagination */
+.page-link {
+    color: var(--primary-dark) !important;
+    border-color: var(--border-color) !important;
+}
+
+.page-link:hover {
+    color: var(--primary-color) !important;
+    background-color: var(--bg-beige) !important;
+    border-color: var(--primary-color) !important;
+}
+
+.page-item.active .page-link {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: var(--text-dark) !important;
+}
+
+/* Remove blue from dropdowns */
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: var(--bg-beige) !important;
+    color: var(--primary-dark) !important;
+}
+
+.dropdown-item.active {
+    background-color: var(--primary-color) !important;
+    color: var(--text-dark) !important;
+}
+
+/* Remove blue from nav tabs */
+.nav-tabs .nav-link {
+    color: var(--primary-dark) !important;
+    border-color: var(--border-color) !important;
+}
+
+.nav-tabs .nav-link:hover {
+    border-color: var(--primary-color) !important;
+    color: var(--primary-color) !important;
+}
+
+.nav-tabs .nav-link.active {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: var(--text-dark) !important;
+}
+
+/* Remove blue from modals */
+.modal-header {
+    background-color: var(--bg-beige) !important;
+    border-bottom-color: var(--border-color) !important;
+}
+
+.modal-footer {
+    border-top-color: var(--border-color) !important;
+}
+
+/* Remove blue from badges */
+.badge.bg-info {
+    background-color: rgba(212, 175, 55, 0.15) !important;
+    color: var(--primary-dark) !important;
+}
+
+.badge.bg-primary {
+    background-color: var(--primary-color) !important;
+    color: var(--text-dark) !important;
+}
+
+/* Remove blue from progress bars */
+.progress-bar {
+    background-color: var(--primary-color) !important;
+}
+
+/* Remove blue from tooltips */
+.tooltip-inner {
+    background-color: var(--text-dark) !important;
+}
+
+.tooltip.bs-tooltip-top .tooltip-arrow::before {
+    border-top-color: var(--text-dark) !important;
+}
+
+/* Remove blue from popovers */
+.popover-header {
+    background-color: var(--bg-beige) !important;
+    border-bottom-color: var(--border-color) !important;
+}
+
+.popover {
+    border-color: var(--border-color) !important;
+}
+
+/* Remove any remaining blue from Bootstrap components */
+.bg-info {
+    background-color: rgba(212, 175, 55, 0.1) !important;
+}
+
+.text-info {
+    color: var(--primary-dark) !important;
+}
+
+.border-info {
+    border-color: var(--primary-color) !important;
+}

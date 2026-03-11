@@ -1,0 +1,9 @@
+{% extends "restaurant/base.html" %}
+{% block title %}Order #{{ order.id }}{% endblock %}
+{% block page_header %}
+<h1 class="mb-0">Order #{{ order.id }}</h1>
+<p class="text-muted">{{ order.get_order_type_display }} · {{ order.get_status_display }}</p>
+{% endblock %}
+{% block content %}
+{% include "restaurant/includes/order_detail_content.html" %}
+{% endblock %}

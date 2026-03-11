@@ -1,0 +1,29 @@
+<aside class="col-auto col-md-3 col-xl-2 px-sm-2 px-0 bg-white border-end min-vh-100 sidebar">
+    <div class="d-flex flex-column align-items-start px-3 pt-4 gap-2 w-100">
+        <h6 class="text-uppercase text-muted small">Navigation</h6>
+        <a class="btn btn-outline-primary w-100 text-start" href="{% url 'restaurant:dashboard' %}">Overview</a>
+        {% if user.is_authenticated %}
+            {% if user.is_admin or user.is_superuser %}
+                <a class="btn btn-outline-secondary w-100 text-start" href="/admin/">Admin Panel</a>
+            {% endif %}
+            {% if user.is_customer %}
+                <a class="btn btn-outline-secondary w-100 text-start" href="{% url 'restaurant:make_reservation' %}">Make Reservation</a>
+                <a class="btn btn-outline-secondary w-100 text-start" href="{% url 'restaurant:create_online_order' %}">Order Food</a>
+            {% endif %}
+            {% if user.is_staff_member %}
+                <a class="btn btn-outline-secondary w-100 text-start" href="{% url 'restaurant:handle_walk_in' %}">Walk-in Flow</a>
+                <a class="btn btn-outline-secondary w-100 text-start" href="{% url 'restaurant:waiting_list' %}">Waiting List</a>
+                <a class="btn btn-outline-secondary w-100 text-start" href="{% url 'restaurant:staff_orders' %}">Orders</a>
+            {% endif %}
+        {% else %}
+            <a class="btn btn-outline-secondary w-100 text-start" href="{% url 'restaurant:login' %}">Login</a>
+            <a class="btn btn-outline-secondary w-100 text-start" href="{% url 'restaurant:customer_register' %}">Register</a>
+        {% endif %}
+        {% if user.is_authenticated and user.is_customer %}
+            <a class="btn btn-outline-secondary w-100 text-start" href="{% url 'restaurant:menu_list' %}">Menu</a>
+        {% endif %}
+        {% if user.is_authenticated and user.is_staff_member %}
+            <a class="btn btn-outline-secondary w-100 text-start" href="{% url 'restaurant:staff_reservations' %}">Reservations</a>
+        {% endif %}
+    </div>
+</aside>

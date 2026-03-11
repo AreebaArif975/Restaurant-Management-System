@@ -1,0 +1,90 @@
+{% extends "restaurant/base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block page_header %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+        <h1 class="mb-0">Admin Overview</h1>
+        <p class="text-muted mb-0">Monitor key operational metrics for today.</p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+        <a class="btn btn-outline-secondary" href="/admin/restaurant/inventoryitem/">Inventory</a>
+        <a class="btn btn-outline-primary" href="/admin/">Admin Panel</a>
+        <a class="btn btn-primary" href="/admin/restaurant/order/">Open Orders</a>
+    </div>
+</div>
+{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card card-shadow h-100">
+            <div class="card-body">
+                <p class="text-muted text-uppercase small">Total Orders</p>
+                <h2 class="fw-semibold mb-0">{{ total_orders }}</h2>
+                <span class="badge bg-success-subtle text-success mt-2">Live KPI</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-shadow h-100">
+            <div class="card-body">
+                <p class="text-muted text-uppercase small">Customers</p>
+                <h2 class="fw-semibold mb-0">{{ total_customers }}</h2>
+                <span class="badge bg-primary-subtle mt-2">Registered</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-shadow h-100">
+            <div class="card-body">
+                <p class="text-muted text-uppercase small">Menu Items</p>
+                <h2 class="fw-semibold mb-0">{{ total_menu_items }}</h2>
+                <span class="badge bg-warning-subtle text-warning mt-2">Available</span>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row g-4 mt-1">
+    <div class="col-xl-12">
+        <div class="card card-shadow">
+            <div class="card-body">
+                <h5 class="mb-3">Quick Actions - Admin Panel</h5>
+                <div class="row g-3">
+                    <div class="col-md-4 col-lg-3">
+                        <a class="btn btn-outline-primary w-100" href="/admin/restaurant/user/">Users</a>
+                    </div>
+                    <div class="col-md-4 col-lg-3">
+                        <a class="btn btn-outline-primary w-100" href="/admin/restaurant/staffprofile/">Staff Profiles</a>
+                    </div>
+                    <div class="col-md-4 col-lg-3">
+                        <a class="btn btn-outline-primary w-100" href="/admin/restaurant/menucategory/">Menu Categories</a>
+                    </div>
+                    <div class="col-md-4 col-lg-3">
+                        <a class="btn btn-outline-primary w-100" href="/admin/restaurant/menuitem/">Menu Items</a>
+                    </div>
+                    <div class="col-md-4 col-lg-3">
+                        <a class="btn btn-outline-primary w-100" href="/admin/restaurant/table/">Tables</a>
+                    </div>
+                    <div class="col-md-4 col-lg-3">
+                        <a class="btn btn-outline-primary w-100" href="/admin/restaurant/reservation/">Reservations</a>
+                    </div>
+                    <div class="col-md-4 col-lg-3">
+                        <a class="btn btn-outline-primary w-100" href="/admin/restaurant/waitinglistentry/">Waiting List</a>
+                    </div>
+                    <div class="col-md-4 col-lg-3">
+                        <a class="btn btn-outline-primary w-100" href="/admin/restaurant/order/">Orders</a>
+                    </div>
+                    <div class="col-md-4 col-lg-3">
+                        <a class="btn btn-outline-primary w-100" href="/admin/restaurant/inventoryitem/">Inventory Items</a>
+                    </div>
+                    <div class="col-md-4 col-lg-3">
+                        <a class="btn btn-outline-primary w-100" href="/admin/restaurant/inventorytransaction/">Inventory Transactions</a>
+                    </div>
+                    <div class="col-md-4 col-lg-3">
+                        <a class="btn btn-outline-primary w-100" href="/admin/restaurant/feedback/">Feedback</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,177 @@
+/* Django Admin Theme - Soft Minimal Restaurant Style */
+
+:root {
+    --admin-primary: #d4af37;
+    --admin-primary-dark: #b8941f;
+    --admin-bg: #f5f1e8;
+    --admin-white: #ffffff;
+    --admin-text: #2c2c2c;
+    --admin-border: #e0ddd4;
+}
+
+/* Header */
+#header {
+    background-color: var(--admin-text) !important;
+    border-bottom: 2px solid var(--admin-primary);
+}
+
+#header a:link, #header a:visited {
+    color: var(--admin-primary) !important;
+}
+
+/* Branding */
+#branding h1, #branding h1 a:link, #branding h1 a:visited {
+    color: var(--admin-primary) !important;
+}
+
+/* Buttons */
+.button, input[type=submit], input[type=button], .submit-row input, a.button {
+    background-color: var(--admin-primary) !important;
+    border-color: var(--admin-primary) !important;
+    color: var(--admin-text) !important;
+}
+
+.button:hover, input[type=submit]:hover, input[type=button]:hover, a.button:hover {
+    background-color: var(--admin-primary-dark) !important;
+    border-color: var(--admin-primary-dark) !important;
+}
+
+.button.default, input[type=submit].default, .submit-row input.default {
+    background-color: var(--admin-primary-dark) !important;
+    border-color: var(--admin-primary-dark) !important;
+}
+
+/* Links */
+a:link, a:visited {
+    color: var(--admin-primary-dark) !important;
+}
+
+a:hover {
+    color: var(--admin-primary) !important;
+}
+
+/* Forms */
+input[type=text], input[type=password], input[type=email], input[type=url],
+input[type=number], input[type=date], input[type=datetime-local], input[type=time],
+textarea, select {
+    border-color: var(--admin-border) !important;
+}
+
+input[type=text]:focus, input[type=password]:focus, input[type=email]:focus,
+input[type=url]:focus, input[type=number]:focus, input[type=date]:focus,
+input[type=datetime-local]:focus, input[type=time]:focus,
+textarea:focus, select:focus {
+    border-color: var(--admin-primary) !important;
+    box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25) !important;
+}
+
+/* Sidebar */
+#content-related {
+    background-color: var(--admin-white) !important;
+    border: 1px solid var(--admin-border) !important;
+}
+
+/* Tables */
+#result_list thead th {
+    background-color: var(--admin-bg) !important;
+    border-bottom: 2px solid var(--admin-border) !important;
+}
+
+#result_list tbody tr:hover {
+    background-color: var(--admin-bg) !important;
+}
+
+/* Messages */
+.messagelist li {
+    background-color: var(--admin-bg) !important;
+    border-left: 4px solid var(--admin-primary) !important;
+}
+
+/* Module */
+.module {
+    background-color: var(--admin-white) !important;
+    border: 1px solid var(--admin-border) !important;
+}
+
+.module h2 {
+    background-color: var(--admin-bg) !important;
+    border-bottom: 1px solid var(--admin-border) !important;
+}
+
+/* Selected items */
+.selected {
+    background-color: rgba(212, 175, 55, 0.15) !important;
+}
+
+/* Breadcrumbs */
+.breadcrumbs {
+    background-color: var(--admin-bg) !important;
+    border-bottom: 1px solid var(--admin-border) !important;
+}
+
+.breadcrumbs a {
+    color: var(--admin-primary-dark) !important;
+}
+
+/* Change list filters */
+#changelist-filter {
+    background-color: var(--admin-white) !important;
+    border-left: 1px solid var(--admin-border) !important;
+}
+
+#changelist-filter h2 {
+    background-color: var(--admin-bg) !important;
+    border-bottom: 1px solid var(--admin-border) !important;
+}
+
+#changelist-filter li.selected a {
+    color: var(--admin-primary-dark) !important;
+    font-weight: 600;
+}
+
+/* Dashboard */
+.dashboard .module table th {
+    background-color: var(--admin-bg) !important;
+}
+
+/* Remove bright blue */
+a:link, a:visited {
+    color: var(--admin-primary-dark) !important;
+}
+
+/* Override any remaining blue */
+* {
+    --primary: var(--admin-primary) !important;
+}
+
+/* Remove all blue colors */
+a:link, a:visited, a:active {
+    color: var(--admin-primary-dark) !important;
+}
+
+a:hover {
+    color: var(--admin-primary) !important;
+}
+
+/* Override Bootstrap blue */
+.btn-primary, .btn-primary:focus {
+    background-color: var(--admin-primary) !important;
+    border-color: var(--admin-primary) !important;
+    color: var(--admin-text) !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--admin-primary-dark) !important;
+    border-color: var(--admin-primary-dark) !important;
+}
+
+/* Links in admin */
+.object-tools a, .addlink, .changelink, .deletelink {
+    background-color: var(--admin-primary) !important;
+    color: var(--admin-text) !important;
+}
+
+.object-tools a:hover, .addlink:hover, .changelink:hover {
+    background-color: var(--admin-primary-dark) !important;
+}
+

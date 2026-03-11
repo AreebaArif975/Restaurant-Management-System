@@ -1,0 +1,78 @@
+{% extends "restaurant/base.html" %}
+{% block title %}Order Online{% endblock %}
+{% block page_header %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+        <h1 class="mb-0">Pickup &amp; Delivery</h1>
+        <p class="text-muted mb-0">Select dishes, choose fulfillment, and pay on arrival.</p>
+    </div>
+</div>
+{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-xl-7">
+        <div class="card card-shadow">
+            <div class="card-body">
+                {% if error %}
+                    <div class="alert alert-danger">{{ error }}</div>
+                {% endif %}
+                <form method="post" class="needs-validation" novalidate>
+                    {% csrf_token %}
+                    <div class="mb-4">
+                        <label class="form-label d-block">Fulfillment Type</label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="order_type" id="pickup" value="PICKUP" required>
+                            <label class="form-check-label" for="pickup">Pickup</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="order_type" id="delivery" value="DELIVERY" required>
+                            <label class="form-check-label" for="delivery">Delivery</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="order_type" id="dine_in" value="DINE_IN" {% if active_table %}checked{% endif %} required>
+                            <label class="form-check-label" for="dine_in">Dine-in</label>
+                        </div>
+                    </div>
+                    {% if active_table %}
+                        <div class="alert alert-warning mb-3">
+                            <strong>You're seated at Table {{ active_table.name }}</strong>
+                            <input type="hidden" name="table_id" value="{{ active_table.id }}">
+                        </div>
+                    {% endif %}
+                    <div class="mb-3">
+                        <label class="form-label">Delivery address (required for delivery)</label>
+                        <textarea class="form-control" name="delivery_address" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Menu Items</label>
+                        <div class="form-text mb-2">
+                            <a href="{% url 'restaurant:menu_list' %}" target="_blank">View full menu with stock status</a>
+                        </div>
+                        {{ form.menu_items }}
+                        <div class="form-text mt-2">
+                            <small class="text-muted">Only available items are shown. Out-of-stock items are automatically excluded.</small>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Quantities</label>
+                        {{ form.quantities }}
+                    </div>
+                    <button type="submit" class="btn btn-primary">Place order</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-5">
+        <div class="card card-shadow h-100">
+            <div class="card-body">
+                <h5 class="mb-3">Guidelines</h5>
+                <ul class="mb-0">
+                    <li>Delivery requires an address and may include a service fee.</li>
+                    <li>Quantities must match the number of menu items you select.</li>
+                    <li>Payments are captured after staff confirms availability.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

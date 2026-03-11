@@ -1,0 +1,39 @@
+{% extends "restaurant/base.html" %}
+{% block title %}Make Reservation{% endblock %}
+{% block page_header %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+        <h1 class="mb-0">Reserve a Table</h1>
+        <p class="text-muted mb-0">Reservations must be made at least three days in advance.</p>
+    </div>
+</div>
+{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card card-shadow">
+            <div class="card-body">
+                <form method="post" class="needs-validation" novalidate>
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                    {% endif %}
+                    <div class="mb-3">
+                        <label class="form-label" for="id_date">Date</label>
+                        {{ form.date }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="id_time">Time</label>
+                        {{ form.time }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="id_party_size">Party Size</label>
+                        {{ form.party_size }}
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Confirm Reservation</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

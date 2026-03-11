@@ -1,0 +1,60 @@
+{% extends "restaurant/base.html" %}
+{% block title %}Menu{% endblock %}
+{% block page_header %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+        <h1 class="mb-0">Menu</h1>
+        <p class="text-muted mb-0">Browse dishes and current availability.</p>
+    </div>
+    {% if user.is_authenticated and user.is_customer %}
+        <div class="d-flex gap-2">
+            {% if active_table %}
+                <span class="badge bg-success align-self-center">Table {{ active_table.name }}</span>
+            {% endif %}
+            <a class="btn btn-primary" href="{% url 'restaurant:create_online_order' %}">Order Now</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+{% block content %}
+{% if items_by_category %}
+    {% for category_name, items in items_by_category.items %}
+        <div class="mb-5">
+            <h3 class="mb-3 text-capitalize">{{ category_name }}</h3>
+            <div class="row g-4">
+                {% for item in items %}
+                    <div class="col-sm-6 col-lg-4">
+                        <div class="card card-shadow h-100 {% if item.out_of_stock %}opacity-75{% endif %}">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="fw-semibold mb-0">{{ item.name }}</h5>
+                                    {% if item.out_of_stock %}
+                                        <span class="badge bg-danger-subtle text-danger">Out of stock</span>
+                                    {% elif item.stock <= 5 %}
+                                        <span class="badge bg-warning-subtle text-warning">Low stock</span>
+                                    {% else %}
+                                        <span class="badge bg-success-subtle text-success">Available</span>
+                                    {% endif %}
+                                </div>
+                                <p class="text-muted small mb-2">{{ item.description|default:'No description' }}</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold" style="color: #b8941f;">${{ item.price }}</span>
+                                    {% if item.rating > 0 %}
+                                        <span class="text-muted small">⭐ {{ item.rating|floatformat:1 }}</span>
+                                    {% endif %}
+                                </div>
+                                {% if item.stock > 0 and not item.out_of_stock %}
+                                    <small class="text-muted d-block mt-1">Stock: {{ item.stock }}</small>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endfor %}
+{% else %}
+    <div class="alert alert-warning">No menu items configured.</div>
+{% endif %}
+{% endblock %}
+

@@ -1,0 +1,10 @@
+{% extends "restaurant/base.html" %}
+{% block title %}Walk-in Processed{% endblock %}
+{% block page_header %}
+<h1 class="mb-0">Walk-in Result</h1>
+<p class="text-muted">Status update for the latest party.</p>
+{% endblock %}
+{% block content %}
+<div class="alert alert-warning">{{ message }}</div>
+<a class="btn btn-primary" href="{% url 'restaurant:handle_walk_in' %}">Process next party</a>
+{% endblock %}

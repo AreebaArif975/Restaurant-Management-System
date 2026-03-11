@@ -1,0 +1,62 @@
+{% extends "restaurant/base.html" %}
+{% block title %}Reservations{% endblock %}
+{% block page_header %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+        <h1 class="mb-0">{% if is_staff_view %}Pending Reservations{% else %}My Reservations{% endif %}</h1>
+        <p class="text-muted mb-0">{% if is_staff_view %}Assign tables to pending reservations{% else %}View and manage your reservations{% endif %}</p>
+    </div>
+</div>
+{% endblock %}
+{% block content %}
+<div class="card card-shadow">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Party Size</th>
+                        <th>Status</th>
+                        <th>Table</th>
+                        {% if is_staff_view %}
+                            <th class="text-end">Action</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reservation in reservations %}
+                        <tr>
+                            <td>{{ reservation.customer.username }}</td>
+                            <td>{{ reservation.date|date:"M d, Y" }}</td>
+                            <td>{{ reservation.time|time:"g:i A" }}</td>
+                            <td>{{ reservation.party_size }}</td>
+                            <td>
+                                <span class="badge bg-{% if reservation.status == 'CONFIRMED' %}success{% elif reservation.status == 'PENDING' %}warning{% else %}secondary{% endif %}">
+                                    {{ reservation.get_status_display }}
+                                </span>
+                            </td>
+                            <td>{{ reservation.table|default:"—" }}</td>
+                            {% if is_staff_view %}
+                                <td class="text-end">
+                                    {% if reservation.status == 'PENDING' %}
+                                        <a class="btn btn-sm btn-primary" href="{% url 'restaurant:assign_table_to_reservation' reservation.id %}">Assign Table</a>
+                                    {% else %}
+                                        <span class="text-muted">—</span>
+                                    {% endif %}
+                                </td>
+                            {% endif %}
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="{% if is_staff_view %}7{% else %}6{% endif %}" class="text-center text-muted py-5">No reservations found.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

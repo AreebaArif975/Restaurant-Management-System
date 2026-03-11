@@ -1,0 +1,45 @@
+{% extends "restaurant/base.html" %}
+{% block title %}Dine-in Order{% endblock %}
+{% block page_header %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+        <h1 class="mb-0">Create Dine-in Order</h1>
+        <p class="text-muted mb-0">Table {{ table.name }} · seats {{ table.capacity }}</p>
+    </div>
+</div>
+{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-xl-6">
+        <div class="card card-shadow h-100">
+            <div class="card-body">
+                <h5 class="mb-3">Select Menu Items</h5>
+                {% if error %}
+                    <div class="alert alert-danger">{{ error }}</div>
+                {% endif %}
+                <form method="post" class="needs-validation" novalidate>
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        {{ form.menu_items }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Quantities (comma separated)</label>
+                        {{ form.quantities }}
+                        <div class="form-text">Example: 2,1,3 for the selected items above.</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create order</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-6">
+        <div class="card card-shadow h-100">
+            <div class="card-body">
+                <h5 class="mb-3">Table Notes</h5>
+                <p class="text-muted">Mark the table as occupied automatically once an order is created. Waiting list guests can be seated as soon as the table is released.</p>
+                <div class="alert alert-warning">Ensure quantities follow the same order as the menu selections.</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

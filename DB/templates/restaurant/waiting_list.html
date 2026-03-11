@@ -1,0 +1,54 @@
+{% extends "restaurant/base.html" %}
+{% block title %}Waiting List{% endblock %}
+{% block page_header %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+        <h1 class="mb-0">Waiting List</h1>
+        <p class="text-muted mb-0">Serve guests in FIFO order as tables free up.</p>
+    </div>
+</div>
+{% endblock %}
+{% block content %}
+<div class="card card-shadow">
+    <div class="card-body">
+        {% if error %}
+            <div class="alert alert-warning">{{ error }}</div>
+        {% endif %}
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Position</th>
+                        <th>Guest</th>
+                        <th>Party Size</th>
+                        <th>Added</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for entry in entries %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>
+                                {{ entry.customer.username|default:"Walk-in" }}
+                                {% if entry.customer %}
+                                    <small class="d-block text-muted">{{ entry.customer.email }}</small>
+                                {% endif %}
+                            </td>
+                            <td>{{ entry.party_size }}</td>
+                            <td>{{ entry.created_at|timesince }} ago</td>
+                            <td class="text-end">
+                                <a class="btn btn-sm btn-primary" href="{% url 'restaurant:seat_from_waiting_list' entry.id %}">Seat now</a>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-5">Waiting list is empty.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

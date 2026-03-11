@@ -1,0 +1,45 @@
+{% extends "restaurant/base.html" %}
+{% block title %}Take Payment{% endblock %}
+{% block page_header %}
+<h1 class="mb-0">Payment for Order #{{ order.id }}</h1>
+<p class="text-muted">Confirm payment method and close the ticket.</p>
+{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card card-shadow">
+            <div class="card-body">
+                {% if error %}
+                    <div class="alert alert-danger">{{ error }}</div>
+                {% endif %}
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="payment_method" id="cash" value="CASH" required>
+                        <label class="form-check-label" for="cash">Cash</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="payment_method" id="card" value="CARD" required>
+                        <label class="form-check-label" for="card">Card</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="payment_method" id="online" value="ONLINE" required>
+                        <label class="form-check-label" for="online">Online</label>
+                    </div>
+                    <button class="btn btn-primary mt-3" type="submit">Capture payment</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card card-shadow h-100">
+            <div class="card-body">
+                <h5 class="mb-3">Order Summary</h5>
+                <p class="mb-1"><strong>Total:</strong> {{ order.total_amount }}</p>
+                <p class="mb-1"><strong>Status:</strong> {{ order.get_status_display }}</p>
+                <p class="mb-0"><strong>Customer:</strong> {{ order.customer|default:'Walk-in guest' }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

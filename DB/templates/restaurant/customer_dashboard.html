@@ -1,0 +1,130 @@
+{% extends "restaurant/base.html" %}
+{% block title %}Customer Dashboard{% endblock %}
+{% block page_header %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+        <h1 class="mb-0">Welcome, {{ user.first_name|default:user.username }}</h1>
+        <p class="text-muted mb-0">Review your recent dining history and upcoming plans.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary" href="{% url 'restaurant:menu_list' %}">View Menu</a>
+        <a class="btn btn-outline-secondary" href="{% url 'restaurant:make_reservation' %}">Reserve Table</a>
+        <a class="btn btn-outline-secondary" href="{% url 'restaurant:customer_dine_in_now' %}">Dine-in Now</a>
+        <a class="btn btn-primary" href="{% url 'restaurant:create_online_order' %}">Order Food</a>
+    </div>
+</div>
+{% endblock %}
+{% block content %}
+{% if waiting_entry %}
+    <div class="alert alert-warning mb-4">
+        <h5>You're on the waiting list</h5>
+        <p class="mb-0">Your position: <strong>#{{ waiting_position }}</strong>. We'll notify you when a table becomes available.</p>
+    </div>
+{% endif %}
+{% if active_table %}
+    <div class="alert alert-success mb-4">
+        <h5>You're seated at Table {{ active_table.name }}</h5>
+        <p class="mb-0">You can now order from the menu. <a href="{% url 'restaurant:menu_list' %}" class="btn btn-sm btn-primary">Go to Menu</a></p>
+    </div>
+{% endif %}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card card-shadow">
+            <div class="card-body">
+                <h5 class="mb-3">Recent Orders</h5>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Total</th>
+                                <th>Placed</th>
+                                <th class="text-end">View</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in recent_orders %}
+                                <tr>
+                                    <td>{{ order.id }}</td>
+                                    <td>
+                                        {{ order.get_order_type_display }}
+                                        {% if order.table %}
+                                            <small class="d-block text-muted">Table: {{ order.table.name }}</small>
+                                        {% endif %}
+                                    </td>
+                                    <td><span class="status-pill">{{ order.get_status_display }}</span></td>
+                                    <td>${{ order.total_amount }}</td>
+                                    <td>{{ order.created_at|date:"M d, g:i A" }}</td>
+                                    <td class="text-end">
+                                        <a class="btn btn-sm btn-outline-primary" href="{% url 'restaurant:order_detail' order.id %}">Details</a>
+                                        {% if order.status == 'COMPLETED' and not order.feedbacks.exists %}
+                                            <a class="btn btn-sm btn-primary" href="{% url 'restaurant:leave_feedback' order.id %}">Feedback</a>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted py-5">You have no recent orders.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card card-shadow mb-4">
+            <div class="card-body">
+                <h5 class="mb-3">Upcoming Reservations</h5>
+                {% if reservations %}
+                    <div class="list-group list-group-flush">
+                        {% for reservation in reservations|slice:":5" %}
+                            <div class="list-group-item px-0">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <strong>{{ reservation.date|date:"M d" }}</strong>
+                                        <small class="d-block text-muted">{{ reservation.time|time:"g:i A" }}</small>
+                                    </div>
+                                    <span class="badge bg-{% if reservation.status == 'CONFIRMED' %}success{% elif reservation.status == 'PENDING' %}warning{% else %}secondary{% endif %}">
+                                        {{ reservation.get_status_display }}
+                                    </span>
+                                </div>
+                                <small class="text-muted">Party of {{ reservation.party_size }}</small>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-0">No upcoming reservations.</p>
+                {% endif %}
+            </div>
+        </div>
+        <div class="card card-shadow">
+            <div class="card-body">
+                <h5 class="mb-3">Recent Feedback</h5>
+                {% if feedbacks %}
+                    <div class="list-group list-group-flush">
+                        {% for feedback in feedbacks|slice:":5" %}
+                            <div class="list-group-item px-0">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <strong>{{ feedback.menu_item.name }}</strong>
+                                        <div class="text-warning">{% for i in "12345"|make_list %}{% if forloop.counter <= feedback.rating %}⭐{% else %}☆{% endif %}{% endfor %}</div>
+                                    </div>
+                                </div>
+                                {% if feedback.comment %}
+                                    <small class="text-muted">{{ feedback.comment|truncatewords:10 }}</small>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-0">No feedback submitted yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

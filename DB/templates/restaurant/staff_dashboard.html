@@ -1,0 +1,133 @@
+{% extends "restaurant/base.html" %}
+{% block title %}Staff Dashboard{% endblock %}
+{% block page_header %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+        <h1 class="mb-0">Service Station</h1>
+        <p class="text-muted mb-0">Keep an eye on tables and live orders you are managing.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary" href="{% url 'restaurant:handle_walk_in' %}">Walk-in</a>
+        <a class="btn btn-outline-secondary" href="{% url 'restaurant:waiting_list' %}">Waiting List</a>
+        <a class="btn btn-outline-secondary" href="{% url 'restaurant:staff_reservations' %}">Reservations</a>
+        <a class="btn btn-primary" href="{% url 'restaurant:staff_orders' %}">Orders</a>
+    </div>
+</div>
+{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card card-shadow">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0">Active Orders</h5>
+                    <span class="badge bg-primary-subtle">{{ active_orders|length }} in progress</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Type</th>
+                                <th>Table</th>
+                                <th>Status</th>
+                                <th class="text-end">Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in active_orders %}
+                                <tr>
+                                    <td>{{ order.id }}</td>
+                                    <td>{{ order.get_order_type_display }}</td>
+                                    <td>{{ order.table|default:'—' }}</td>
+                                    <td>
+                                        <span class="status-pill">{{ order.get_status_display }}</span>
+                                    </td>
+                                    <td class="text-end">
+                                        <a class="btn btn-sm btn-outline-primary" href="{% url 'restaurant:order_detail' order.id %}">Open</a>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-5">No live orders yet.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card card-shadow mb-4">
+            <div class="card-body">
+                <h5 class="mb-3">Pending Reservations</h5>
+                {% if pending_reservations %}
+                    <div class="list-group list-group-flush">
+                        {% for reservation in pending_reservations|slice:":5" %}
+                            <div class="list-group-item px-0">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <strong>{{ reservation.customer.username }}</strong>
+                                        <small class="d-block text-muted">{{ reservation.date|date:"M d" }} at {{ reservation.time|time:"g:i A" }}</small>
+                                    </div>
+                                    <a class="btn btn-sm btn-outline-primary" href="{% url 'restaurant:assign_table_to_reservation' reservation.id %}">Assign</a>
+                                </div>
+                                <small class="text-muted">Party of {{ reservation.party_size }}</small>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <a href="{% url 'restaurant:staff_reservations' %}" class="btn btn-sm btn-outline-secondary w-100 mt-2">View All</a>
+                {% else %}
+                    <p class="text-muted mb-0">No pending reservations.</p>
+                {% endif %}
+            </div>
+        </div>
+        <div class="card card-shadow mb-4">
+            <div class="card-body">
+                <h5 class="mb-3">Waiting List</h5>
+                {% if waiting_list %}
+                    <div class="list-group list-group-flush">
+                        {% for entry in waiting_list|slice:":5" %}
+                            <div class="list-group-item px-0">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <strong>{{ entry.customer.username|default:"Walk-in" }}</strong>
+                                        <small class="d-block text-muted">{{ entry.created_at|timesince }} ago</small>
+                                    </div>
+                                    <span class="badge bg-warning">Party of {{ entry.party_size }}</span>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <a href="{% url 'restaurant:waiting_list' %}" class="btn btn-sm btn-outline-secondary w-100 mt-2">View All</a>
+                {% else %}
+                    <p class="text-muted mb-0">No one waiting.</p>
+                {% endif %}
+            </div>
+        </div>
+        <div class="card card-shadow">
+            <div class="card-body">
+                <h5 class="mb-3">Occupied Tables</h5>
+                {% if occupied_tables %}
+                    <div class="list-group list-group-flush">
+                        {% for table in occupied_tables %}
+                            <div class="list-group-item px-0">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <strong>{{ table.name }}</strong>
+                                        <small class="d-block text-muted">Capacity: {{ table.capacity }}</small>
+                                    </div>
+                                    <a class="btn btn-sm btn-outline-primary" href="{% url 'restaurant:create_dine_in_order' table.id %}">Order</a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-0">No occupied tables.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
